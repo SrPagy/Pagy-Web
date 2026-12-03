@@ -1,37 +1,170 @@
+<!-- =====================================================
+     DESCARGAS
+     Para agregar una descarga nueva copia la PLANTILLA
+     (está al final, dentro de un comentario) y pégala
+     dentro de <div class="descargas-grid">.
+     - data-categoria="osu" o "juego" (los números de los
+       filtros se cuentan solos).
+     - Las imágenes van en img/descargas/
+====================================================== -->
 <div class="Padre">
 
-    <div>
-        <h2>Dan uma descarga</h2>
-        <a href="/osu/varias umas - Uma Dan.osz"></a>
+    <section class="Hijo fondo-blanco descargas-cabecera">
+        <h2>Descargas</h2>
+        <p class="Texto">Skins, mapas y juegos hechos (o editados) por mí. Todo gratis ✦</p>
+
+        <div class="filtros" role="group" aria-label="Filtrar descargas">
+            <button type="button" class="filtro" data-filtro="todo" aria-pressed="true">Todo <span class="filtro-num">3</span></button>
+            <button type="button" class="filtro" data-filtro="osu" aria-pressed="false">osu! <span class="filtro-num">2</span></button>
+            <button type="button" class="filtro" data-filtro="juego" aria-pressed="false">Juegos <span class="filtro-num">1</span></button>
+        </div>
+    </section>
+
+    <div class="descargas-grid">
+
+        <!-- ===== Skin de osu! ===== -->
+        <article class="descarga" data-categoria="osu" data-tilt>
+            <div class="descarga-media">
+                <img src="img/descargas/skin-pastel-pusheen.webp" alt="Menú del skin pastel cutecore x Pusheen" width="800" height="450" loading="lazy">
+                <span class="descarga-tipo"><i class="fa-solid fa-palette"></i> Skin · osu!</span>
+                <span class="sticker">¡Nuevo!</span>
+            </div>
+
+            <div class="descarga-cuerpo">
+                <h3>pastel cutecore x Pusheen</h3>
+                <p class="descarga-desc">Skin pastel y cutecore con Pusheen, pensado sobre todo para osu!mania.</p>
+
+                <ul class="descarga-meta">
+                    <li><span>Modo</span>mania 4K·6K·7K</li>
+                    <li><span>Peso</span>24 MB</li>
+                    <li><span>Formato</span>.osk</li>
+                </ul>
+
+                <p class="descarga-creditos"><b>Edit de SrPagy</b> · base: tonycarlo2008 · arte: lunniibunnie</p>
+
+                <div class="descarga-acciones">
+                    <a class="btn-descarga" href="Des/pastel%20cutecore%20x%20Pusheen.osk" download="pastel cutecore x Pusheen.osk">
+                        <i class="fa-solid fa-download"></i> Descargar skin
+                    </a>
+                    <details class="desplegable">
+                        <summary>¿Cómo se instala?</summary>
+                        <div class="desplegable-cuerpo">
+                            <ol>
+                                <li>Descarga el archivo <b>.osk</b>.</li>
+                                <li>Ábrelo con doble clic (o arrástralo a la ventana de osu!). Se importa solo.</li>
+                                <li>Elígelo en <b>Opciones → Skin</b>.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===== Uma Dan (está en el perfil de osu!) ===== -->
+        <article class="descarga" data-categoria="osu" data-tilt>
+            <div class="descarga-media media-uma">
+                <img src="img/uma/logouma.png" alt="Logo de Uma Musume Pretty Derby" width="314" height="259" loading="lazy">
+                <span class="descarga-tipo"><i class="fa-solid fa-music"></i> Beatmap · osu!</span>
+            </div>
+
+            <div class="descarga-cuerpo">
+                <h3>Uma Dan</h3>
+                <p class="descarga-desc">Un dan con canciones de varias umas. Se descarga desde mi perfil de osu!.</p>
+
+                <ul class="descarga-meta">
+                    <li><span>Tipo</span>Dan</li>
+                    <li><span>Artista</span>varias umas</li>
+                    <li><span>Formato</span>.osz</li>
+                </ul>
+
+                <div class="descarga-acciones">
+                    <a class="btn-descarga externo" href="https://osu.ppy.sh/users/23708673">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver en mi perfil de osu!
+                    </a>
+                    <details class="desplegable">
+                        <summary>¿Cómo lo descargo?</summary>
+                        <div class="desplegable-cuerpo">
+                            <ol>
+                                <li>Entra a mi perfil de osu! con el botón de arriba.</li>
+                                <li>Busca <b>Uma Dan</b> en la sección de beatmaps y descárgalo (necesitas tener la sesión iniciada en osu!).</li>
+                                <li>Abre el <b>.osz</b> con doble clic y osu! lo importa solo.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===== Gato Clicker ===== -->
+        <article class="descarga" data-categoria="juego" data-tilt>
+            <div class="descarga-media">
+                <img src="img/juego.png" alt="Captura de Gato Clicker: un gato 3D sobre un fondo azul con flores" width="1155" height="652" loading="lazy">
+                <span class="descarga-tipo"><i class="fa-solid fa-gamepad"></i> Juego</span>
+                <span class="sticker sticker-gris">Beta 0.1</span>
+            </div>
+
+            <div class="descarga-cuerpo">
+                <h3>Gato Clicker</h3>
+                <p class="descarga-desc">Juego incremental de terror en una fase muy temprana de desarrollo. Un proyecto personal con una visión clara y metas definidas.</p>
+
+                <ul class="descarga-meta">
+                    <li><span>Versión</span>Beta 0.1</li>
+                    <li><span>Género</span>Terror</li>
+                    <li><span>Idiomas</span>ES · EN</li>
+                </ul>
+
+                <p class="descarga-aviso">⚠ Perdí el código de este proyecto GAA</p>
+
+                <div class="descarga-acciones">
+                    <a class="btn-descarga drive" href="https://drive.google.com/file/d/1ndAuaM7Q8Rk94YtL5v8Cwzx2I-55beq2/view?usp=sharing">
+                        <i class="fa-brands fa-google-drive"></i> Descargar Beta 0.1
+                    </a>
+                    <details class="desplegable">
+                        <summary>Características</summary>
+                        <div class="desplegable-cuerpo">
+                            <ul class="chips">
+                                <li>~5 horas de juego</li>
+                                <li>Historia original</li>
+                                <li>3 finales diferentes</li>
+                                <li>10 minijuegos</li>
+                                <li>Español e inglés</li>
+                                <li>Estética webcore y divinemachinery</li>
+                                <li>Género: terror</li>
+                                <li>Pastel gratis para los jugadores 🍰</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===== PLANTILLA (copia desde <article> hasta </article>) =====
+
+        <article class="descarga" data-categoria="osu" data-tilt>
+            <div class="descarga-media">
+                <img src="img/descargas/TU-IMAGEN.webp" alt="Qué se ve en la imagen" loading="lazy">
+                <span class="descarga-tipo">Skin · osu!</span>
+            </div>
+            <div class="descarga-cuerpo">
+                <h3>Nombre de la descarga</h3>
+                <p class="descarga-desc">Descripción corta.</p>
+                <ul class="descarga-meta">
+                    <li><span>Dato</span>valor</li>
+                    <li><span>Peso</span>00 MB</li>
+                    <li><span>Formato</span>.osk</li>
+                </ul>
+                <div class="descarga-acciones">
+                    <a class="btn-descarga" href="Des/TU-ARCHIVO.osk" download>
+                        <i class="fa-solid fa-download"></i> Descargar
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        ===================================================== -->
+
     </div>
 
-
-    <div class="Hijo fondo-blanco">
-        <h2>Gato Clicker</h2>
-        <p class="Texto">
-            Gato Clicker es un juego incremental de terror actualmente en una fase muy temprana de desarrollo.
-            Es un proyecto personal en el que estoy trabajando con una visión clara y metas definidas.
-        </p>
-
-        <ul class="Texto">
-            <li>Aproximadamente 5 horas de juego</li>
-            <li>Historia original</li>
-            <li>3 finales diferentes</li>
-            <li>10 minijuegos</li>
-            <li>Idiomas disponibles: español e inglés</li>
-            <li>Estética webcore y divinemachinery</li>
-            <li>Género: terror</li>
-            <li>Pastel gratis para los jugadores</li>
-        </ul>
-        <img src="../img/juego.png">
-        <h2>Beta 0.1 Disponible</h2>
-
-<p>
-    <a href="https://drive.google.com/file/d/1ndAuaM7Q8Rk94YtL5v8Cwzx2I-55beq2/view?usp=sharing">
-        Descargar Beta 0.1
-    </a>
-</p>
-<h2 style="color: #ff0000;">Perdi el codigo de este proyecto GAA</h2>
-    </div>
+    <p class="nota-descargas">¿Algo no descarga? Avísame en <a href="#redes">mis redes</a> ✦</p>
 
 </div>

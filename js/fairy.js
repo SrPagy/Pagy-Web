@@ -1,3 +1,8 @@
+/*
+ * Fairy Dust Cursor (basado en cursor-effects de Tim Holman, licencia MIT)
+ * Copia local para no depender de unpkg.
+ * El encendido/apagado lo controla index.html según el botón "Efectos".
+ */
 export function fairyDustCursor(options) {
   let possibleColors = (options && options.colors) || [
     "#D61C59",
@@ -17,33 +22,15 @@ export function fairyDustCursor(options) {
 
   const char = "*";
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  // Re-initialise or destroy the cursor when the prefers-reduced-motion setting changes
-  prefersReducedMotion.onchange = () => {
-    if (prefersReducedMotion.matches) {
-      destroy();
-    } else {
-      init();
-    }
-  };
-
   function init() {
-    // Don't show the cursor trail if the user has prefers-reduced-motion enabled
-    if (prefersReducedMotion.matches) {
-      console.log(
-        "This browser has prefers reduced motion turned on, so the cursor did not init"
-      );
-      return false;
-    }
-
     canvas = document.createElement("canvas");
     context = canvas.getContext("2d");
+    canvas.className = "fx-cursor";
+    canvas.setAttribute("aria-hidden", "true");
     canvas.style.top = "0px";
     canvas.style.left = "0px";
     canvas.style.pointerEvents = "none";
+    canvas.style.zIndex = "9999";
 
     if (hasWrapperEl) {
       canvas.style.position = "absolute";
@@ -88,7 +75,6 @@ export function fairyDustCursor(options) {
     loop();
   }
 
-  // Bind events that are needed
   function bindEvents() {
     element.addEventListener("mousemove", onMouseMove);
     element.addEventListener("touchmove", onTouchMove, { passive: true });
@@ -96,7 +82,7 @@ export function fairyDustCursor(options) {
     window.addEventListener("resize", onWindowResize);
   }
 
-  function onWindowResize(e) {
+  function onWindowResize() {
     width = window.innerWidth;
     height = window.innerHeight;
 
@@ -161,12 +147,10 @@ export function fairyDustCursor(options) {
 
     context.clearRect(0, 0, width, height);
 
-    // Update
     for (let i = 0; i < particles.length; i++) {
       particles[i].update(context);
     }
 
-    // Remove dead particles
     for (let i = particles.length - 1; i >= 0; i--) {
       if (particles[i].lifeSpan < 0) {
         particles.splice(i, 1);
@@ -189,13 +173,13 @@ export function fairyDustCursor(options) {
     element.removeEventListener("mousemove", onMouseMove);
     element.removeEventListener("touchmove", onTouchMove);
     element.removeEventListener("touchstart", onTouchMove);
-    window.addEventListener("resize", onWindowResize);
-  };
+    window.removeEventListener("resize", onWindowResize);
+  }
 
   function Particle(x, y, canvasItem) {
     const lifeSpan = Math.floor(Math.random() * 30 + 60);
-    this.initialLifeSpan = lifeSpan; //
-    this.lifeSpan = lifeSpan; //ms
+    this.initialLifeSpan = lifeSpan;
+    this.lifeSpan = lifeSpan;
     this.velocity = {
       x: (Math.random() < 0.5 ? -1 : 1) * (Math.random() / 2),
       y: Math.random() * 0.7 + 0.9,
@@ -225,6 +209,6 @@ export function fairyDustCursor(options) {
   init();
 
   return {
-    destroy: destroy
-  }
+    destroy: destroy,
+  };
 }

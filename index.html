@@ -1,216 +1,182 @@
 <!DOCTYPE html>
-<html lang="es" id="inicio">
+<html lang="es">
 
 <head>
-    <link rel="icon" href="img/icon.png" type="">
-    <link rel="stylesheet" href="css/style.css?v=1.1">
-
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pagy-Web</title>
+    <meta name="description" content="Pagy-Web: el rincón de SrPagy. Descargas, redes, preguntas y animes.">
+    <meta name="theme-color" content="#1040c0">
 
-    <title>PagyWeb</title>
+    <link rel="icon" href="img/icon.png" type="image/png">
+    <link rel="preload" href="css/webfontkit-20250921-204300/boldpixels-webfont.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="css/webfontkit-20250921-204300/medodicaregular-webfont.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=2.0">
+
+    <!-- Aplica "Efectos: sí/no" antes de pintar la página -->
+    <script>
+        (function () {
+            var guardado = null;
+            try { guardado = localStorage.getItem("pagy-efectos"); } catch (e) {}
+            var calma = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (guardado ? guardado === "off" : calma) document.documentElement.classList.add("fx-off");
+        })();
+    </script>
 </head>
 
 <body>
 
+    <!-- Capas de efectos (decorativas) -->
+    <div class="fx-estrellas" aria-hidden="true"></div>
+    <div class="fx-crt" aria-hidden="true"></div>
+
+    <!-- Marquesina estilo 2000s -->
+    <div class="marquesina" aria-hidden="true">
+        <div class="marquesina-pista">
+            <span>☆ ようこそ! bienvenid@ a Pagy-Web ☆</span>
+            <span class="m-rosa">✦ nuevo en descargas: skin pastel cutecore x Pusheen ✦</span>
+            <span class="m-amarillo">(◕‿◕✿)</span>
+            <span>♡ konata te lleva arriba ♡</span>
+            <span class="m-lila">✧ no toques el escudo de Homura ✧</span>
+            <span class="m-amarillo">☆ gracias por pasar ☆</span>
+            <!-- copia para que el bucle no tenga cortes -->
+            <span>☆ ようこそ! bienvenid@ a Pagy-Web ☆</span>
+            <span class="m-rosa">✦ nuevo en descargas: skin pastel cutecore x Pusheen ✦</span>
+            <span class="m-amarillo">(◕‿◕✿)</span>
+            <span>♡ konata te lleva arriba ♡</span>
+            <span class="m-lila">✧ no toques el escudo de Homura ✧</span>
+            <span class="m-amarillo">☆ gracias por pasar ☆</span>
+        </div>
+    </div>
+
     <div class="contenedor">
 
-        <div class="cabeza">
+        <!-- ===== Cabecera ===== -->
+        <header class="ventana cabeza">
 
             <div class="barra-xp">
-                <span class="titulo">Titulo.scr</span>
+                <span class="titulo">
+                    <img class="barra-icono" src="img/icon.png" alt="" width="18" height="18">
+                    Titulo.scr
+                </span>
 
                 <div class="botones">
-                    <div class="boton">_</div>
-                    <div class="boton">□</div>
-
-                    <a href="nada.html" class="boton cerrar" target="_blank">
-                        X
-                    </a>
+                    <button type="button" class="boton" data-accion="minimizar" aria-label="Minimizar" title="Minimizar">_</button>
+                    <button type="button" class="boton" data-accion="maximizar" aria-label="Maximizar" title="Maximizar">□</button>
+                    <a href="nada.html" class="boton cerrar" target="_blank" aria-label="Cerrar" title="Cerrar">X</a>
                 </div>
             </div>
 
             <div class="barra-titulo">
-
                 <div class="spin-container">
                     <h1 class="spin-text">Pagy-Web</h1>
                 </div>
-
-                <button id="mute-btn" class="mute">🔊</button>
-
+                <p class="subtitulo">☆ パギ・ウェブ ☆ el rincón de SrPagy<span class="cursor-parpadeo">_</span></p>
             </div>
 
-        </div>
+        </header>
 
-        <div class="menu">
+        <!-- ===== Menú ===== -->
+        <nav class="menu" aria-label="Secciones">
+            <ul>
+                <li><a href="#inicio" class="menu-item" data-wave>Inicio</a></li>
+                <li><a href="#descargas" class="menu-item" data-wave>Descargas</a></li>
+                <li><a href="#redes" class="menu-item" data-wave>Redes</a></li>
+                <li><a href="#preguntas" class="menu-item" data-wave>Preguntas</a></li>
+                <li><a href="#animes" class="menu-item" data-wave>Animes</a></li>
+            </ul>
+        </nav>
 
-            <nav>
-                <ul>
-
-                    <a href="#inicio" class="link">
-                        <li class="menu-item wave-text">
-                            <span>I</span><span>n</span><span>i</span><span>c</span><span>i</span><span>o</span>
-                        </li>
-                    </a>
-
-                    <a href="#descargas" class="link">
-                        <li class="menu-item wave-text">
-                            <span>D</span><span>e</span><span>s</span><span>c</span><span>a</span><span>r</span><span>g</span><span>a</span><span>s</span>
-                        </li>
-                    </a>
-
-                    <a href="#redes" class="link">
-                        <li class="menu-item wave-text">
-                            <span>R</span><span>e</span><span>d</span><span>e</span><span>s</span>
-                        </li>
-                    </a>
-
-                    <a href="#preguntas" class="link">
-                        <li class="menu-item wave-text">
-                            <span>P</span><span>r</span><span>e</span><span>g</span><span>u</span><span>n</span><span>t</span><span>a</span><span>s</span>
-                        </li>
-                    </a>
-
-                    <a href="#animes" class="link">
-                        <li class="menu-item wave-text">
-                            <span>A</span><span>n</span><span>i</span><span>m</span><span>e</span><span>s</span>
-                        </li>
-                    </a>
-
-                </ul>
-            </nav>
-
-        </div>
-
-        <div class="medio">
+        <!-- ===== Ventana principal ===== -->
+        <main class="ventana medio">
 
             <div class="barra-xp">
-
                 <span class="titulo">
-                    <span id="seccion-texto">
-                        Cargando...
-                    </span>
+                    <img class="barra-icono" src="img/icon.png" alt="" width="18" height="18">
+                    <span id="seccion-texto">Cargando...</span>
                 </span>
 
                 <div class="botones">
-                    <div class="boton">_</div>
-                    <div class="boton">□</div>
-
+                    <button type="button" class="boton" data-accion="minimizar" aria-label="Minimizar" title="Minimizar">_</button>
+                    <button type="button" class="boton" data-accion="maximizar" aria-label="Maximizar" title="Maximizar">□</button>
                     <a href="#Casino"
                         onclick="window.location='https://shattereddisk.github.io/rickroll/rickroll.mp4'; return false;"
-                        class="boton cerrar" target="_blank">
-                        X
-                    </a>
+                        class="boton cerrar" aria-label="Cerrar" title="Cerrar">X</a>
                 </div>
-
             </div>
 
-            <div id="contenido" class="contenido">
-                <!-- Aquí se cargan las secciones -->
+            <div class="barra-direccion" aria-hidden="true">
+                <span class="dir-label">Dirección</span>
+                <span class="dir-campo"><span class="dir-icono">📁</span><span id="dir-ruta">C:\PagyWeb\secciones\inicio.html</span></span>
+                <span class="dir-ir">➜ Ir</span>
             </div>
 
-        </div>
+            <div id="contenido" class="contenido" tabindex="-1">
+                <!-- Aquí se cargan las secciones (carpeta /secciones) -->
+                <noscript>
+                    <div class="Padre">
+                        <div class="Hijo fondo-blanco">
+                            <h2>Activa JavaScript</h2>
+                            <p class="Texto">Pagy-Web necesita JavaScript para cargar sus secciones.</p>
+                        </div>
+                    </div>
+                </noscript>
+            </div>
+
+            <div class="barra-estado">
+                <span class="panel panel-estado" id="estado-texto" aria-live="polite">Listo</span>
+                <span class="panel">✦ Tus visitas: <b id="contador">00001</b></span>
+                <button type="button" class="panel panel-btn" id="btn-efectos" aria-pressed="true" title="Activar o desactivar animaciones">✦ Efectos: sí</button>
+                <span class="panel panel-reloj" id="reloj">--:--</span>
+            </div>
+
+        </main>
+
+        <!-- ===== Pie de página ===== -->
+        <footer class="pie">
+            <div class="insignias">
+                <a class="insignia insignia-madoka" href="#animes">MADOKA <b>♥</b></a>
+                <a class="insignia insignia-osu" href="https://osu.ppy.sh/users/23708673" target="_blank" rel="noopener">osu! <b>player</b></a>
+                <a class="insignia insignia-uma" href="#animes">UMA <b>MUSUME</b></a>
+                <span class="insignia insignia-konata">KONATA <b>approved</b></span>
+                <span class="insignia insignia-web">HTML<b>·</b>CSS<b>·</b>JS</span>
+                <span class="insignia insignia-pantalla">PC <b>&amp;</b> MÓVIL</span>
+            </div>
+            <p>© <span id="anio">2026</span> SrPagy · Pagy-Web ✦ hecho con <span class="corazon">♥</span></p>
+        </footer>
 
     </div>
 
-   <a href="#" class="Help" id="btn-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
-    <img class="help-icon" src="img/Kona.gif" alt="">
-</a>
+    <!-- Konata: volver arriba -->
+    <a href="#" class="Help" id="btn-top" aria-label="Volver arriba" title="¡Volver arriba!">
+        <span class="help-burbuja">¡arriba!</span>
+        <img class="help-icon" src="img/Kona.gif" alt="" width="470" height="700">
+    </a>
 
-    <!-- Música -->
-    <iframe id="bg-music" style="display:none;" width="0" height="0" scrolling="no" frameborder="no" allow="autoplay"
-        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/245187618&auto_play=true">
-    </iframe>
+    <!-- Lógica del sitio -->
+    <script src="js/app.js?v=2.0"></script>
 
-    <!-- Tu JS -->
-    <script src="js/app.js"></script>
+    <!-- Cursor de brillitos (se apaga con "Efectos: no") -->
+    <script type="module">
+        import { fairyDustCursor } from "./js/fairy.js";
 
-    <!-- Cursor Effects -->
-    <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script>
+        const colores = ["#39FF14", "#FF1493", "#FF4500", "#CCFF00", "#8D00FF", "#00E5FF"];
+        let cursor = null;
 
-    <!-- Fairy Dust -->
-    <!-- Cursor Effect -->
-    <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script>
+        function sincronizarCursor() {
+            const activo = !document.documentElement.classList.contains("fx-off");
+            if (activo && !cursor) {
+                cursor = fairyDustCursor({ colors: colores });
+            } else if (!activo && cursor) {
+                cursor.destroy();
+                cursor = null;
+            }
+        }
 
-    <script>
-        window.addEventListener("load", () => {
-
-            new cursoreffects.fairyDustCursor({
-                colors: [
-                    "#39FF14",
-                    "#FF1493",
-                    "#FF4500",
-                    "#CCFF00",
-                    "#8D00FF",
-                    "#00E5FF"
-                ]
-            });
-
-        });
+        sincronizarCursor();
+        document.addEventListener("pagy:efectos", sincronizarCursor);
     </script>
-
-    <!-- Música -->
-    <script>
-    const muteBtn = document.getElementById("mute-btn");
-    const musicIframe = document.getElementById("bg-music");
-
-    let paused = localStorage.getItem("paused") === "true";
-
-    muteBtn.textContent = paused ? "🔇" : "🔊";
-
-    // 🌟 NUEVA FUNCIÓN: Se encarga de aplicar los colores y el movimiento
-    function actualizarAparienciaBoton() {
-        if (paused) {
-            muteBtn.classList.add("estado-muteado");
-            muteBtn.classList.remove("estado-sonando");
-        } else {
-            muteBtn.classList.add("estado-sonando");
-            muteBtn.classList.remove("estado-muteado");
-        }
-    }
-
-    // Llamamos a la función al cargar para que tenga el color correcto desde el inicio
-    actualizarAparienciaBoton();
-
-    function postSCMessage(cmd) {
-        musicIframe.contentWindow.postMessage(
-            JSON.stringify({ method: cmd }),
-            '*'
-        );
-    }
-
-    muteBtn.addEventListener('click', () => {
-        paused = !paused;
-
-        postSCMessage(paused ? 'pause' : 'play');
-
-        muteBtn.textContent = paused ? "🔇" : "🔊";
-        localStorage.setItem("paused", paused);
-
-        // Actualizamos los colores tras hacer clic
-        actualizarAparienciaBoton();
-    });
-
-    window.addEventListener('load', () => {
-        if (!paused) {
-            postSCMessage('play');
-            
-            document.body.addEventListener(
-                'click',
-                () => {
-                    postSCMessage('play');
-                    // Por si el navegador bloqueó el autoplay inicial, 
-                    // forzamos el estado a "sonando" al primer clic en la pantalla
-                    paused = false;
-                    muteBtn.textContent = "🔊";
-                    localStorage.setItem("paused", paused);
-                    actualizarAparienciaBoton();
-                },
-                { once: true }
-            );
-        }
-    });
-</script>
 
 </body>
 

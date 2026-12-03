@@ -1,12 +1,160 @@
+<!-- =====================================================
+     INICIO
+     Para cambiar lo que dice Homura, edita la lista
+     <ol class="dialogo-guion"> (una frase por cada <li>).
+====================================================== -->
 <div class="Padre">
-    <div class="Hijo fondo-blanco">
-        <h2>Bienvenido a Pagy Web</h2>
-        <p class="Texto"></p> 
-        
+
+    <!-- ===== Bienvenida con Homura ===== -->
+    <section class="Hijo bienvenida" aria-labelledby="titulo-bienvenida">
+
+        <div class="escena-homura">
+
+            <!-- Círculo mágico de reloj -->
+            <svg class="circulo-magico" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                <defs>
+                    <path id="arco-homura" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0" />
+                </defs>
+
+                <g class="anillo-ext" fill="none" stroke="currentColor">
+                    <circle cx="100" cy="100" r="97" stroke-width="1" />
+                    <circle cx="100" cy="100" r="92" stroke-width="5" stroke-dasharray="1 8.634" />
+                    <circle cx="100" cy="100" r="92" stroke-width="9" stroke-dasharray="2.4 45.77" />
+                    <circle cx="100" cy="100" r="86" stroke-width="0.8" />
+                </g>
+
+                <g class="anillo-texto">
+                    <text font-size="8" letter-spacing="1.5" textLength="488">
+                        <textPath href="#arco-homura">✦ AKEMI HOMURA ✦ 暁美ほむら ✦ TIME STOP ✦ PAGY-WEB ✦ 時間停止 ✦</textPath>
+                    </text>
+                </g>
+
+                <g class="anillo-int">
+                    <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="1.2" />
+                    <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 3" />
+                    <polygon points="100,36 164,100 100,164 36,100" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.8" />
+                    <polygon points="54.75,54.75 145.25,54.75 145.25,145.25 54.75,145.25" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.8" />
+                    <g font-size="9" text-anchor="middle" dominant-baseline="central">
+                        <text x="100" y="47">XII</text>
+                        <text x="153" y="100">III</text>
+                        <text x="100" y="153">VI</text>
+                        <text x="47" y="100">IX</text>
+                    </g>
+                    <g fill="#ece5ff" stroke="currentColor" stroke-width="0.6">
+                        <path d="M50.5,44.5 l4,6 l-4,6 l-4,-6 z" />
+                        <path d="M149.5,44.5 l4,6 l-4,6 l-4,-6 z" />
+                        <path d="M149.5,143.5 l4,6 l-4,6 l-4,-6 z" />
+                        <path d="M50.5,143.5 l4,6 l-4,6 l-4,-6 z" />
+                    </g>
+                </g>
+
+                <circle cx="100" cy="100" r="30" fill="none" stroke="currentColor" stroke-width="0.8" />
+                <line class="minutero" x1="100" y1="100" x2="100" y2="34" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <line class="horario" x1="100" y1="100" x2="100" y2="58" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                <circle cx="100" cy="100" r="4" fill="currentColor" />
+            </svg>
+
+            <div class="homura-caja">
+                <img class="homura" src="img/Homura_character.webp" alt="Homura Akemi dándote la bienvenida" width="506" height="712" fetchpriority="high">
+                <button type="button" class="escudo-btn" id="escudo" aria-label="Tocar el escudo de Homura" title="¿Qué pasará si tocas su escudo?"></button>
+            </div>
+
+            <!-- Gemas flotando -->
+            <span class="gema" style="--x: 12%; --y: 74%; --d: 6s; --delay: -1s" aria-hidden="true"></span>
+            <span class="gema" style="--x: 24%; --y: 40%; --d: 7.5s; --delay: -4s" aria-hidden="true"></span>
+            <span class="gema" style="--x: 78%; --y: 70%; --d: 6.5s; --delay: -2.5s" aria-hidden="true"></span>
+            <span class="gema" style="--x: 86%; --y: 30%; --d: 8s; --delay: -6s" aria-hidden="true"></span>
+            <span class="gema" style="--x: 50%; --y: 86%; --d: 7s; --delay: -3.2s" aria-hidden="true"></span>
+            <span class="gema" style="--x: 64%; --y: 18%; --d: 9s; --delay: -5s" aria-hidden="true"></span>
+        </div>
+
+        <div class="bienvenida-texto">
+            <h2 id="titulo-bienvenida">Bienvenido a Pagy Web</h2>
+
+            <div class="dialogo ventana" id="dialogo"
+                data-detener="El tiempo se ha detenido."
+                data-reanudar="...Y vuelve a correr. Te dije que no tocaras mi escudo.">
+
+                <div class="barra-xp">
+                    <span class="titulo"><span class="dialogo-gema" aria-hidden="true">◆</span> homura.exe</span>
+                    <span class="dialogo-contador" aria-hidden="true">1/5</span>
+                </div>
+
+                <div class="dialogo-cuerpo">
+                    <p class="dialogo-nombre">Homura Akemi</p>
+                    <p class="dialogo-texto" aria-hidden="true">Hola. Bienvenid@ a Pagy-Web.</p>
+                    <p class="dialogo-lector sr-only" aria-live="polite"></p>
+                    <button type="button" class="dialogo-siguiente">siguiente ▼</button>
+                </div>
+
+                <!-- Guion de Homura: una frase por línea -->
+                <ol class="dialogo-guion" hidden>
+                    <li>Hola. Bienvenid@ a Pagy-Web.</li>
+                    <li>Este es el rincón de SrPagy en internet.</li>
+                    <li>Aquí encontrarás sus descargas, sus redes, algunas preguntas y sus animes favoritos.</li>
+                    <li>Siéntete libre de explorar. Yo me encargo de que nada salga mal.</li>
+                    <li>...Y una cosa más: no toques mi escudo.</li>
+                </ol>
+            </div>
+
+            <p class="bienvenida-tip">✦ Haz clic en el cuadro (o tócalo) para seguir la conversación.</p>
+        </div>
+    </section>
+
+    <!-- ===== Accesos directos + Novedades ===== -->
+    <div class="fila-doble">
+
+        <section class="Hijo fondo-blanco" aria-labelledby="titulo-accesos">
+            <h2 id="titulo-accesos">Accesos directos</h2>
+            <div class="accesos-grid">
+                <a href="#descargas" class="acceso" data-tilt>
+                    <span class="acceso-icono" style="--grad: linear-gradient(135deg, #8be88b, #1f8a1f)"><i class="fa-solid fa-floppy-disk"></i></span>
+                    <span class="acceso-nombre">Descargas</span>
+                    <small>skins, mapas y juegos</small>
+                </a>
+                <a href="#redes" class="acceso" data-tilt>
+                    <span class="acceso-icono" style="--grad: linear-gradient(135deg, #ffa6d8, #ff00c8)"><i class="fa-solid fa-heart"></i></span>
+                    <span class="acceso-nombre">Redes</span>
+                    <small>dónde encontrarme</small>
+                </a>
+                <a href="#preguntas" class="acceso" data-tilt>
+                    <span class="acceso-icono" style="--grad: linear-gradient(135deg, #ffe27a, #ff8a1f)"><i class="fa-solid fa-circle-question"></i></span>
+                    <span class="acceso-nombre">Preguntas</span>
+                    <small>dudas frecuentes</small>
+                </a>
+                <a href="#animes" class="acceso" data-tilt>
+                    <span class="acceso-icono" style="--grad: linear-gradient(135deg, #c2adff, #5a3fc0)"><i class="fa-solid fa-tv"></i></span>
+                    <span class="acceso-nombre">Animes</span>
+                    <small>Madoka y Uma</small>
+                </a>
+            </div>
+        </section>
+
+        <section class="Hijo fondo-blanco" aria-labelledby="titulo-novedades">
+            <h2 id="titulo-novedades">Novedades</h2>
+            <ul class="lista-novedades">
+                <li>
+                    <time datetime="2026-12-03">03/12/26</time>
+                    <span>¡Nuevo diseño! Homura ahora te da la bienvenida. <span class="nuevo-tag">NEW!</span></span>
+                </li>
+                <li>
+                    <time datetime="2026-11-14">14/11/26</time>
+                    <span>Nuevo skin de osu!: <a href="#descargas">pastel cutecore x Pusheen</a>.</span>
+                </li>
+                <li>
+                    <time datetime="2026-09-09">09/09/26</time>
+                    <span>Uma Dan disponible desde mi perfil de osu!.</span>
+                </li>
+            </ul>
+        </section>
+
     </div>
-    <div class="Hijo fondo-blanco">
+
+    <!-- ===== Final ===== -->
+    <section class="Hijo fondo-blanco">
         <h2>Llegaste al final? Vuelve arriba pulsando ah konata.</h2>
-        <p class="S">No vayas a https://srpagy.neocities.org/Gapy.</p> <img src="https://media1.tenor.com/m/MQ0YAQljpOcAAAAC/uma-musume-mejiro-mcqueen.gif" alt="">
-    </div>
-    
+        <p class="S">No vayas a https://srpagy.neocities.org/Gapy.</p>
+        <img src="https://media1.tenor.com/m/MQ0YAQljpOcAAAAC/uma-musume-mejiro-mcqueen.gif" alt="Mejiro McQueen de Uma Musume" loading="lazy">
+    </section>
+
 </div>
